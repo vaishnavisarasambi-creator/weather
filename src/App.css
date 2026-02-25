@@ -1,0 +1,272 @@
+.app {
+  min-height: 100vh;
+  padding: 1.5rem;
+}
+
+.app-header {
+  padding: 1.5rem 2rem;
+  margin-bottom: 1.5rem;
+}
+
+.app-title {
+  margin: 0 0 0.25rem 0;
+  font-size: 1.75rem;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.app-tagline {
+  margin: 0;
+  font-size: 0.875rem;
+  color: var(--text-secondary);
+}
+
+.app-nav {
+  display: flex;
+  gap: 0.25rem;
+  padding: 0.5rem;
+  margin-bottom: 1.5rem;
+  flex-wrap: wrap;
+}
+
+.nav-tab {
+  padding: 0.6rem 1.2rem;
+  border: none;
+  background: transparent;
+  color: var(--text-secondary);
+  font-size: 0.9rem;
+  font-weight: 500;
+  cursor: pointer;
+  border-radius: 8px;
+  transition: all 0.2s;
+}
+
+.nav-tab:hover {
+  color: var(--text-primary);
+  background: var(--glass-hover);
+}
+
+.nav-tab.active {
+  color: var(--accent);
+  background: var(--glass-active);
+}
+
+.app-controls {
+  padding: 1.25rem 1.5rem;
+  margin-bottom: 1.5rem;
+}
+
+.controls-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  align-items: flex-end;
+  margin-bottom: 1rem;
+}
+
+.search-wrap {
+  flex: 1;
+  min-width: 200px;
+}
+
+.marine-coords {
+  display: flex;
+  gap: 0.75rem;
+}
+
+.coord-input {
+  width: 120px;
+  padding: 0.6rem 0.75rem;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: var(--glass-bg);
+  color: var(--text-primary);
+  font-size: 0.9rem;
+}
+
+.coord-input::placeholder {
+  color: var(--text-muted);
+}
+
+.hist-date-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.hist-date-wrap label {
+  font-size: 0.75rem;
+  color: var(--text-secondary);
+}
+
+.date-input {
+  padding: 0.6rem 0.75rem;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: var(--glass-bg);
+  color: var(--text-primary);
+  font-size: 0.9rem;
+}
+
+.btn-fetch {
+  padding: 0.65rem 1.5rem;
+  border-radius: 8px;
+  border: 1px solid var(--accent);
+  background: var(--accent);
+  color: var(--bg-primary);
+  font-weight: 500;
+  cursor: pointer;
+  transition: opacity 0.2s;
+}
+
+.btn-fetch:hover:not(:disabled) {
+  opacity: 0.9;
+}
+
+.btn-fetch:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.app-error {
+  padding: 1rem;
+  margin-bottom: 1rem;
+  color: var(--error);
+  border-left: 3px solid var(--error);
+}
+
+.loading-state,
+.empty-state {
+  padding: 3rem;
+  text-align: center;
+  color: var(--text-secondary);
+}
+
+.view-current .current-hero {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2rem;
+}
+
+.current-main h1 {
+  margin: 0;
+  font-size: 3.5rem;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.current-main .feels-like {
+  margin: 0.25rem 0;
+  color: var(--text-secondary);
+}
+
+.current-main .weather-desc {
+  margin: 0;
+  font-size: 1.1rem;
+}
+
+.location-name {
+  margin: 1rem 0 0 0;
+  font-size: 0.95rem;
+  color: var(--text-secondary);
+}
+
+.weather-icon-large {
+  width: 100px;
+  height: 100px;
+}
+
+.current-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+  gap: 1rem;
+  margin-top: 1.5rem;
+}
+
+.glass-card .stat-label {
+  display: block;
+  font-size: 0.75rem;
+  color: var(--text-secondary);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin-bottom: 0.25rem;
+}
+
+.glass-card .stat-value {
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.astro-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.5rem;
+  margin-top: 0.75rem;
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+}
+
+.view-forecast h2,
+.view-historical h2,
+.view-marine h2 {
+  margin: 0 0 1rem 0;
+  font-size: 1.1rem;
+  color: var(--text-primary);
+}
+
+.forecast-grid,
+.historical-grid,
+.marine-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+  gap: 1rem;
+}
+
+.forecast-day,
+.historical-day,
+.marine-day {
+  padding: 1rem;
+}
+
+.forecast-date,
+.historical-date,
+.marine-date {
+  font-weight: 600;
+  margin: 0 0 0.5rem 0;
+  font-size: 0.9rem;
+}
+
+.forecast-icon {
+  width: 48px;
+  height: 48px;
+  margin: 0.5rem 0;
+}
+
+.forecast-temps,
+.historical-temps,
+.marine-temps {
+  font-size: 1rem;
+  margin: 0.25rem 0;
+}
+
+.forecast-desc,
+.historical-range {
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+}
+
+.marine-tides,
+.marine-hourly {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  font-size: 0.8rem;
+  margin-top: 0.5rem;
+  color: var(--text-secondary);
+}
+
+.location-details p {
+  margin: 0.5rem 0;
+}
