@@ -120,11 +120,37 @@ export default function App() {
     return () => clearTimeout(t);
   }, [searchQuery, activeTab]);
 
+  const getCurrentDate = () => {
+    return new Date().toLocaleDateString('en-US', {
+      weekday: 'long',
+      year: 'numeric',
+      month: 'long',
+      day: 'numeric'
+    });
+  };
+
   return (
     <div className="app">
       <header className="app-header glass-card">
-        <h1 className="app-title">Weather Monitor</h1>
-        <p className="app-tagline">Real-time weather data powered by WeatherStack</p>
+        <div className="app-brand">
+          <div className="app-logo">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+              <path d="M17.5 19c0-3.037-2.463-5.5-5.5-5.5S6.5 15.963 6.5 19"/>
+              <path d="M17.5 19c0-3.037-2.463-5.5-5.5-5.5S6.5 15.963 6.5 19"/>
+              <path d="M12 13.5V9"/>
+              <path d="M12 9a4 4 0 0 1 4-4h.5a3.5 3.5 0 0 1 3.5 3.5v.5"/>
+              <path d="M8 9a4 4 0 0 0-4 4v.5"/>
+            </svg>
+          </div>
+          <div className="app-title-wrap">
+            <h1 className="app-title">Weather Monitor</h1>
+            <p className="app-tagline">Real-time weather data powered by WeatherStack</p>
+          </div>
+        </div>
+        <div className="app-meta">
+          <span><span className="status-dot"></span> API Active</span>
+          <span>{getCurrentDate()}</span>
+        </div>
       </header>
 
       <nav className="app-nav glass-card">
@@ -221,8 +247,18 @@ export default function App() {
         )}
         {!loading && !data && !error && (
           <div className="empty-state glass-card">
-            Use the controls above to fetch weather data.
-            {activeTab === 'current' && ' Enter a location and press "Get Weather" or select from suggestions.'}
+            <svg className="empty-state-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
+              <circle cx="12" cy="12" r="10"/>
+              <path d="M12 6v6l4 2"/>
+            </svg>
+            <div>
+              <p>Use the controls above to fetch weather data.</p>
+              {activeTab === 'current' && <p>Enter a location and press "Get Weather" or select from suggestions.</p>}
+              {activeTab === 'forecast' && <p>Search for a location to see the weather forecast.</p>}
+              {activeTab === 'historical' && <p>Select a date and location to view historical weather data.</p>}
+              {activeTab === 'marine' && <p>Enter coordinates to get marine weather information.</p>}
+              {activeTab === 'location' && <p>Search for a location to view its details.</p>}
+            </div>
           </div>
         )}
       </main>
